@@ -2,7 +2,7 @@
 
 > Version: `0.18.0` | Image: `ghcr.io/blakeblackshear/frigate:0.18.0` | Upstream: https://github.com/blakeblackshear/frigate
 
-Self-hosted Network Video Recorder (NVR) running on `ha.vm.xbhl.intranet`, providing `go2rtc` RTSP/WebRTC camera restreaming, ONVIF camera control, CPU audio event detection, MQTT telemetry for Home Assistant, and continuous/event recording backed by QNAP NAS NFSv4 storage.
+Self-hosted Network Video Recorder (NVR) running on `ha.vm.xbhl.intranet`, providing `go2rtc` RTSP/WebRTC camera restreaming, ONVIF camera control, CPU audio event detection, MQTT telemetry for Home Assistant, and alert/detection event recording backed by QNAP NAS NFSv4 storage.
 
 ## Service Overview
 
@@ -70,7 +70,7 @@ No Category A auto-generated secrets are used. External camera credentials (Cate
 
 ## Upgrades & Maintenance
 
-- **Upstream & Wrapper Sources**: Official `ghcr.io/blakeblackshear/frigate` image tracked via `wud.link.template`; consult [Frigate Configuration Reference](https://docs.frigate.video/configuration/) for `src/config.yaml` schema migrations across minor releases.
+- **Upstream & Wrapper Sources**: Official `ghcr.io/blakeblackshear/frigate` image tracked via `wud.link.template`; consult [Frigate Configuration Reference](https://docs.frigate.video/configuration/advanced/reference/) for `src/config.yaml` schema migrations across minor releases.
 - **Version & Flavor Constraints**: Locked to bare `X.Y.Z` stable releases via `wud.tag.include=^\d+\.\d+\.\d+$$`, excluding `-beta`/`-rc` pre-releases and GPU/NPU flavors (`-tensorrt`, `-rocm`, `-rk`) because `ha.vm.xbhl.intranet` passes through no hardware accelerators.
 - **Intentional Choices (Do Not Propose)**: Host ports `5000` (HTTP API), `8554` (go2rtc RTSP), and `8555/tcp+udp` (WebRTC) are intentionally published for host-networked Home Assistant on `ha.vm.xbhl.intranet` (`127.0.0.1`). In `src/config.yaml`, `tls.enabled: false` and `auth.enabled: false` (`proxy.header_map` `Remote-User`/`Remote-Groups`) are required for Traefik `:8971` HTTP forwarding behind `authelia@file`, and `detect.enabled: false` is intentional on this CPU-only VM.
 - **Upgrade & CI Gotchas**: `src/config.yaml` is mounted read-only via Compose `configs:` (`/config/config.yaml`) and `/opt/containers/frigate` is wiped on deploy (`delete-existing-container-files: true`), so Frigate cannot auto-migrate its config at runtime—update `src/config.yaml` in Git. `setup:generate-build-artifacts` only `sed`-injects `MQTT_HOSTNAME`, `MQTT_USERNAME`, `MQTT_PASSWORD`, and `TAPO_C260_BEDROOM_PASSWORD` into `src/.env` (`TAPO_C260_BEDROOM_HOSTNAME` and `TAPO_C260_BEDROOM_USERNAME` are hardcoded in `src/.env`, ignoring the eponymous GitLab project variables); `.preconfigure-run-script` uses the `v2.1.0` env-var `.base:docker:network:ensure` pattern to create external network `ha` and must be refactored to `ensure_docker_network "ha" "bridge"` when bumping the CI component to `v2.1.1+`.
