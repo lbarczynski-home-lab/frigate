@@ -34,7 +34,6 @@ flowchart LR
 ### External Credentials
 
 - **Camera RTSP/ONVIF Credentials**: Requires the physical camera account password (`TAPO_C260_BEDROOM_PASSWORD` project CI/CD variable) alongside the static camera endpoint configured in the repository.
-- **MQTT Broker Credentials**: Consumes shared `home-lab/home-automation` subgroup broker credentials (`MQTT_HOSTNAME`, `MQTT_USERNAME`, `MQTT_PASSWORD`) for Home Assistant telemetry.
 
 ## Upgrades & Maintenance
 
