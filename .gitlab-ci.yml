@@ -1,5 +1,5 @@
 include:
-    - component: $CI_SERVER_FQDN/home-lab/automations/docker-compose-service-deployment@v2.1.0
+    - component: $CI_SERVER_FQDN/home-lab/automations/docker-compose-service-deployment@v2.1.4
       inputs:
           vm-hostname: ha.vm.xbhl.intranet
           vm-ssh-username: $SSH_USER
@@ -12,13 +12,10 @@ include:
           cloudflare-zone-id: $CLOUDFLARE_ZONE_ID
           cloudflare-dns-api-token: $CLOUDFLARE_DNS_API_TOKEN
           delete-existing-container-files: true
-          
+
 .preconfigure-run-script:
     script:
-        - export NETWORK_NAME="ha"
-        - export NETWORK_DRIVER="bridge"
-        - !reference [.base:docker:network:ensure, script]
-        - export NETWORK_NAME="proxy"
+        - ensure_docker_network "ha" "bridge"
 
 setup:generate-build-artifacts:
     script:
