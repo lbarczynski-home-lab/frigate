@@ -1,6 +1,6 @@
 # Frigate NVR
 
-> Version: `0.18.0` | Image: `ghcr.io/blakeblackshear/frigate:0.18.0` | Upstream: https://github.com/blakeblackshear/frigate
+> Version: `0.18.4` | Image: `ghcr.io/blakeblackshear/frigate:0.18.4` | Upstream: https://github.com/blakeblackshear/frigate
 
 Self-hosted Network Video Recorder (NVR) providing RTSP/WebRTC camera restreaming, ONVIF camera control, audio event classification, Home Assistant MQTT telemetry, and event-driven alert recording.
 
