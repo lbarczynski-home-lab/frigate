@@ -16,6 +16,8 @@ mqtt:
   password: "{FRIGATE_MQTT_PASSWORD}"
 
 go2rtc:
+  ffmpeg:
+    h264_main: "-c:v libx264 -g 50 -profile:v main -level:v 4.1 -preset:v superfast -tune:v zerolatency -pix_fmt:v yuv420p -bf 0"
   streams:
     tapo_c260_bedroom_4k_h265:
       - rtsp://{FRIGATE_TAPO_C260_BEDROOM_USERNAME}:{FRIGATE_TAPO_C260_BEDROOM_PASSWORD}@{FRIGATE_TAPO_C260_BEDROOM_HOST}:554/stream1#tcp#backchannel=false
@@ -26,7 +28,7 @@ go2rtc:
     tapo_c260_bedroom_1080p_h265:
       - ffmpeg:tapo_c260_bedroom_4k_h265#video=h265#width=1920#height=1080#audio=aac
     tapo_c260_bedroom_1080p_h264:
-      - ffmpeg:tapo_c260_bedroom_4k_h265#video=h264#width=1920#height=1080#audio=aac
+      - ffmpeg:tapo_c260_bedroom_4k_h265#video=h264_main#width=1920#height=1080#audio=aac
 
 cameras:
   tapo_c260_bedroom:
