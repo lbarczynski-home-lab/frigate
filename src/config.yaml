@@ -17,7 +17,7 @@ mqtt:
 
 go2rtc:
   ffmpeg:
-    h264_main: "-c:v libx264 -g 25 -profile:v main -level:v 4.0 -preset:v superfast -tune:v zerolatency -pix_fmt:v yuv420p -bf 0 -b:v 3500k -maxrate:v 3500k -bufsize:v 7000k"
+    h264_main: "-c:v libx264 -g 25 -profile:v main -level:v 4.0 -preset:v superfast -tune:v zerolatency -pix_fmt:v yuv420p -bf 0 -b:v 3500k -maxrate:v 3500k -bufsize:v 7000k -x264-params repeat-headers=1"
   streams:
     tapo_c260_bedroom_4k_h265:
       - rtsp://{FRIGATE_TAPO_C260_BEDROOM_USERNAME}:{FRIGATE_TAPO_C260_BEDROOM_PASSWORD}@{FRIGATE_TAPO_C260_BEDROOM_HOST}:554/stream1#tcp#backchannel=false
